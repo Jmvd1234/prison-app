@@ -6,10 +6,9 @@ import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Spinner;
-import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
-import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.app.AlertDialog;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -29,12 +28,11 @@ import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.util.Locale;
 
-public class editProfileActivity extends AppCompatActivity {
+public class editProfileActivity extends LocalizedActivity {
 
     EditText inputFirstName;
     EditText inputLastName;
 
-    EditText inputObservationDate;
     EditText inputLEADate;
     EditText inputCommitmentDate;
 
@@ -47,15 +45,11 @@ public class editProfileActivity extends AppCompatActivity {
     EditText inputMaxDays;
 
     EditText inputDeductionRaw;
-    EditText inputTimeGap;
 
     Spinner inputSTAL;
 
-    MaterialSwitch committedSwitch;
-    MaterialSwitch disqualifiedCPISwitch;
     MaterialSwitch disqualifiedTASwitch;
 
-    TextView commitmentDateLabel;
 
     Button saveEntryButton;
     Button deleteEntryButton;
@@ -100,7 +94,6 @@ public class editProfileActivity extends AppCompatActivity {
         inputFirstName = findViewById(R.id.inputFirstName);
         inputLastName = findViewById(R.id.inputLastName);
 
-        inputObservationDate = findViewById(R.id.inputObservationDate);
         inputLEADate = findViewById(R.id.inputLEADate);
         inputCommitmentDate = findViewById(R.id.inputCommitmentDate);
 
@@ -113,15 +106,11 @@ public class editProfileActivity extends AppCompatActivity {
         inputMaxDays = findViewById(R.id.inputMaxDays);
 
         inputDeductionRaw = findViewById(R.id.inputDeductionRaw);
-        inputTimeGap = findViewById(R.id.inputTimeGap);
 
         inputSTAL = findViewById(R.id.inputSTAL);
 
-        committedSwitch = findViewById(R.id.committedSwitch);
-        disqualifiedCPISwitch = findViewById(R.id.disqualifiedCPISwitch);
         disqualifiedTASwitch = findViewById(R.id.disqualifiedTASwitch);
 
-        commitmentDateLabel = findViewById(R.id.commitmentDateLabel);
 
         saveEntryButton = findViewById(R.id.saveEntryButton);
         deleteEntryButton = findViewById(R.id.deleteEntryButton);
@@ -135,7 +124,7 @@ public class editProfileActivity extends AppCompatActivity {
         profile = profileDao.getProfileByProfileID(profileID);
 
         if (profile == null) {
-            Snackbar.make(layout, "Profile could not be found!", Snackbar.LENGTH_LONG)
+            Snackbar.make(layout, getString(R.string.profile_not_found), Snackbar.LENGTH_LONG)
                     .show();
 
             finish();
@@ -145,9 +134,9 @@ public class editProfileActivity extends AppCompatActivity {
 
         //setting up the STAL dropdown
         String[] stalOptions = {
-                "None",
-                "Returned After a Disaster (20%)",
-                "Did Not Leave (40%)"
+                getString(R.string.stal_none),
+                getString(R.string.stal_returned),
+                getString(R.string.stal_did_not_leave)
         };
 
         ArrayAdapter<String> stalAdapter = new ArrayAdapter<>(
@@ -162,13 +151,6 @@ public class editProfileActivity extends AppCompatActivity {
 
         inputSTAL.setAdapter(stalAdapter);
 
-
-        //changes the commitment date label based on the toggle
-        committedSwitch.setOnCheckedChangeListener(
-                (buttonView, isChecked) -> {
-                    updateCommitmentLabel();
-                }
-        );
 
 
         //if disqualified, STAL is not considered in the calculations
@@ -185,24 +167,17 @@ public class editProfileActivity extends AppCompatActivity {
         }
 
 
-        inputObservationDate.setOnClickListener(v -> {
-            showDatePickerDialog(
-                    inputObservationDate,
-                    "Select Observation Date"
-            );
-        });
-
         inputLEADate.setOnClickListener(v -> {
             showDatePickerDialog(
                     inputLEADate,
-                    "Select LEA Arrest Date"
+                    getString(R.string.select_lea_date)
             );
         });
 
         inputCommitmentDate.setOnClickListener(v -> {
             showDatePickerDialog(
                     inputCommitmentDate,
-                    commitmentDateLabel.getText().toString()
+                    getString(R.string.commitment_date)
             );
         });
 
@@ -222,7 +197,6 @@ public class editProfileActivity extends AppCompatActivity {
         inputFirstName.setText(profile.firstName);
         inputLastName.setText(profile.lastName);
 
-        inputObservationDate.setText(profile.observationDate);
         inputLEADate.setText(profile.leaArrestDate);
         inputCommitmentDate.setText(profile.commitmentDate);
 
@@ -235,15 +209,11 @@ public class editProfileActivity extends AppCompatActivity {
         inputMaxDays.setText(String.valueOf(profile.maxDays));
 
         inputDeductionRaw.setText(String.valueOf(profile.deductionDays));
-        inputTimeGap.setText(String.valueOf(profile.timeGapDays));
 
 
         //Setting initial toggle values
-        committedSwitch.setChecked(profile.notCommittedToJail);
-        disqualifiedCPISwitch.setChecked(profile.disqualifiedForCPI);
         disqualifiedTASwitch.setChecked(profile.disqualifiedForTimeAllowances);
 
-        updateCommitmentLabel();
 
         inputSTAL.setEnabled(
                 !profile.disqualifiedForTimeAllowances
@@ -259,17 +229,6 @@ public class editProfileActivity extends AppCompatActivity {
         }
         else {
             inputSTAL.setSelection(0);
-        }
-    }
-
-
-    private void updateCommitmentLabel() {
-
-        if (committedSwitch.isChecked()) {
-            commitmentDateLabel.setText("Prison Commitment Date");
-        }
-        else {
-            commitmentDateLabel.setText("Jail Commitment Date");
         }
     }
 
@@ -343,8 +302,8 @@ public class editProfileActivity extends AppCompatActivity {
 
         if (inputFirstName.getText().toString().trim().isEmpty()) {
 
-            Snackbar.make(layout, "First Name cannot be empty!", Snackbar.LENGTH_LONG)
-                    .setAction("Close", view -> {})
+            Snackbar.make(layout, getString(R.string.first_name_required), Snackbar.LENGTH_LONG)
+                    .setAction(R.string.close, view -> {})
                     .show();
 
             return;
@@ -356,8 +315,8 @@ public class editProfileActivity extends AppCompatActivity {
 
         if (inputLastName.getText().toString().trim().isEmpty()) {
 
-            Snackbar.make(layout, "Last Name cannot be empty!", Snackbar.LENGTH_LONG)
-                    .setAction("Close", view -> {})
+            Snackbar.make(layout, getString(R.string.last_name_required), Snackbar.LENGTH_LONG)
+                    .setAction(R.string.close, view -> {})
                     .show();
 
             return;
@@ -367,20 +326,11 @@ public class editProfileActivity extends AppCompatActivity {
                 inputLastName.getText().toString().trim();
 
 
-        if (inputObservationDate.getText().toString().isEmpty()) {
-
-            Snackbar.make(layout, "Observation Date cannot be empty!", Snackbar.LENGTH_LONG)
-                    .setAction("Close", view -> {})
-                    .show();
-
-            return;
-        }
-
 
         if (inputLEADate.getText().toString().isEmpty()) {
 
-            Snackbar.make(layout, "LEA Arrest Date cannot be empty!", Snackbar.LENGTH_LONG)
-                    .setAction("Close", view -> {})
+            Snackbar.make(layout, getString(R.string.lea_required), Snackbar.LENGTH_LONG)
+                    .setAction(R.string.close, view -> {})
                     .show();
 
             return;
@@ -389,16 +339,13 @@ public class editProfileActivity extends AppCompatActivity {
 
         if (inputCommitmentDate.getText().toString().isEmpty()) {
 
-            Snackbar.make(layout, "Commitment Date cannot be empty!", Snackbar.LENGTH_LONG)
-                    .setAction("Close", view -> {})
+            Snackbar.make(layout, getString(R.string.commitment_required), Snackbar.LENGTH_LONG)
+                    .setAction(R.string.close, view -> {})
                     .show();
 
             return;
         }
 
-
-        profile.observationDate =
-                inputObservationDate.getText().toString();
 
         profile.leaArrestDate =
                 inputLEADate.getText().toString();
@@ -417,8 +364,8 @@ public class editProfileActivity extends AppCompatActivity {
                 + profile.minMonths
                 + profile.minDays == 0) {
 
-            Snackbar.make(layout, "Minimum Penalty Period cannot be empty!", Snackbar.LENGTH_LONG)
-                    .setAction("Close", view -> {})
+            Snackbar.make(layout, getString(R.string.min_penalty_required), Snackbar.LENGTH_LONG)
+                    .setAction(R.string.close, view -> {})
                     .show();
 
             return;
@@ -434,19 +381,20 @@ public class editProfileActivity extends AppCompatActivity {
                 + profile.maxMonths
                 + profile.maxDays == 0) {
 
-            Snackbar.make(layout, "Maximum Penalty Period cannot be empty!", Snackbar.LENGTH_LONG)
-                    .setAction("Close", view -> {})
+            Snackbar.make(layout, getString(R.string.max_penalty_required), Snackbar.LENGTH_LONG)
+                    .setAction(R.string.close, view -> {})
                     .show();
 
             return;
         }
 
+        String error = ProfileValidator.validateProfile(profile);
 
-        profile.notCommittedToJail =
-                committedSwitch.isChecked();
+        if (error != null) {
+            Snackbar.make(layout, UiText.getValidationText(this, error), Snackbar.LENGTH_LONG).show();
+            return;
+        }
 
-        profile.disqualifiedForCPI =
-                disqualifiedCPISwitch.isChecked();
 
         profile.disqualifiedForTimeAllowances =
                 disqualifiedTASwitch.isChecked();
@@ -471,9 +419,6 @@ public class editProfileActivity extends AppCompatActivity {
 
         profile.deductionDays =
                 getIntOrZero(inputDeductionRaw);
-
-        profile.timeGapDays =
-                getIntOrZero(inputTimeGap);
 
 
         new Thread(() -> {
@@ -500,5 +445,14 @@ public class editProfileActivity extends AppCompatActivity {
 
     public void goHomeNE(View v) {
         finish();
+    }
+    //tooltip method
+    public void showHelp(View v) {
+        new AlertDialog.Builder(this)
+                //gets relevant string based on the tooltip pressed
+                .setMessage(v.getTag().toString())
+                //exit tooltip
+                .setPositiveButton(R.string.ok, null)
+                .show();
     }
 }

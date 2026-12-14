@@ -10,7 +10,6 @@ import android.widget.EditText;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -21,7 +20,9 @@ import com.example.myapplication.db.User;
 import com.example.myapplication.db.UserDao;
 import com.google.android.material.snackbar.Snackbar;
 
-public class MainActivity extends AppCompatActivity {
+import java.security.NoSuchAlgorithmException;
+
+public class MainActivity extends LocalizedActivity {
 
     EditText signInUsername;
     EditText signInPassword;
@@ -80,22 +81,31 @@ public class MainActivity extends AppCompatActivity {
 
             runOnUiThread(() -> {
                 if (current_user == null) {
-                    Snackbar.make(layout, "User \"" + input_username + "\" does not exist.", Snackbar.LENGTH_LONG)
-                            .setAction("Close", view -> {})
+                    Snackbar.make(layout, getString(R.string.user_not_found, input_username), Snackbar.LENGTH_LONG)
+                            .setAction(R.string.close, view -> {})
                             .show();
-                }
-                else if (input_password.equals(current_user.password)) {
-                    SharedPreferences.Editor editor = sp.edit();
-                    editor.putLong("currentUserID", current_user.userID);
-                    editor.apply();
-                    Intent i = new Intent(this, HomeActivity.class);
-                    //this next code is what switches the activity
-                    startActivity(i);
                 }
                 else {
-                    Snackbar.make(layout, "Invalid Password!", Snackbar.LENGTH_LONG)
-                            .setAction("Close", view -> {})
-                            .show();
+                    try {
+                        //automatic try catch, otherwise error
+                        if (PasswordHasher.verifyPassword(input_password, current_user.salt, current_user.passwordHash)) { //if new hash matches stored hash using stored salt
+                            SharedPreferences.Editor editor = sp.edit();
+                            editor.putLong("currentUserID", current_user.userID);
+                            editor.apply();
+                            Intent i = new Intent(this, HomeActivity.class);
+                            //this next code is what switches the activity
+                            startActivity(i);
+                        }
+                        else {
+                            Snackbar.make(layout, getString(R.string.invalid_password), Snackbar.LENGTH_LONG)
+                                    .setAction(R.string.close, view -> {})
+                                    .show();
+                        }
+                    } catch (NoSuchAlgorithmException e) {
+                        //handling exception in case unable to use sha256 to validate password
+                        Snackbar.make(layout, getString(R.string.verify_password_failed), Snackbar.LENGTH_LONG)
+                                .show();
+                    }
                 }
             });
         }).start();

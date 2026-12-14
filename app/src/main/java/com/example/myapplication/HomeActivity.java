@@ -6,13 +6,13 @@ import android.os.Bundle;
 import android.view.View;
 
 import androidx.activity.EdgeToEdge;
-import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.app.AlertDialog;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import android.widget.ImageButton;
 
-public class HomeActivity extends AppCompatActivity {
+public class HomeActivity extends LocalizedActivity {
 
     ImageButton homeBackButton;
 
@@ -54,5 +54,14 @@ public class HomeActivity extends AppCompatActivity {
                 .remove("currentUserID")
                 .apply();
         finish();
+    }
+    //tooltip method
+    public void showHelp(View v) {
+        new AlertDialog.Builder(this)
+                //gets relevant string based on the tooltip pressed
+                .setMessage(v.getTag().toString())
+                //exit tooltip
+                .setPositiveButton(R.string.ok, null)
+                .show();
     }
 }

@@ -2,13 +2,8 @@ package com.example.myapplication;
 
 import android.widget.ArrayAdapter;
 import android.widget.Spinner;
-import android.widget.TextView;
 
 import com.google.android.material.materialswitch.MaterialSwitch;
-
-import java.text.SimpleDateFormat;
-import java.util.Date;
-import java.util.Locale;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -18,7 +13,7 @@ import android.widget.Button;
 import android.widget.EditText;
 
 import androidx.activity.EdgeToEdge;
-import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.app.AlertDialog;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -33,14 +28,18 @@ import com.google.android.material.datepicker.MaterialDatePicker;
 import com.google.android.material.datepicker.MaterialPickerOnPositiveButtonClickListener;
 import com.google.android.material.snackbar.Snackbar;
 
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.ZoneOffset;
+import java.time.format.DateTimeFormatter;
 import java.util.Calendar;
+import java.util.Locale;
 
-public class newEntryActivity extends AppCompatActivity {
+public class newEntryActivity extends LocalizedActivity {
 
     EditText inputFirstName;
     EditText inputLastName;
 
-    EditText inputObservationDate;
     EditText inputLEADate;
     EditText inputCommitmentDate;
 
@@ -53,15 +52,11 @@ public class newEntryActivity extends AppCompatActivity {
     EditText inputMaxDays;
 
     EditText inputDeductionRaw;
-    EditText inputTimeGap;
 
     Spinner inputSTAL;
 
-    MaterialSwitch committedSwitch;
-    MaterialSwitch disqualifiedCPISwitch;
     MaterialSwitch disqualifiedTASwitch;
 
-    TextView commitmentDateLabel;
 
     Button saveEntryButton;
     Button deleteEntryButton;
@@ -87,7 +82,6 @@ public class newEntryActivity extends AppCompatActivity {
         inputFirstName = findViewById(R.id.inputFirstName);
         inputLastName = findViewById(R.id.inputLastName);
 
-        inputObservationDate = findViewById(R.id.inputObservationDate);
         inputLEADate = findViewById(R.id.inputLEADate);
         inputCommitmentDate = findViewById(R.id.inputCommitmentDate);
 
@@ -100,46 +94,24 @@ public class newEntryActivity extends AppCompatActivity {
         inputMaxDays = findViewById(R.id.inputMaxDays);
 
         inputDeductionRaw = findViewById(R.id.inputDeductionRaw);
-        inputTimeGap = findViewById(R.id.inputTimeGap);
 
         inputSTAL = findViewById(R.id.inputSTAL);
 
-        committedSwitch = findViewById(R.id.committedSwitch);
-        disqualifiedCPISwitch = findViewById(R.id.disqualifiedCPISwitch);
         disqualifiedTASwitch = findViewById(R.id.disqualifiedTASwitch);
 
-        commitmentDateLabel = findViewById(R.id.commitmentDateLabel);
-
-        //Makes the default observation date today's date WHEN THE ACTIVITY IS FIRST CREATED
-        if (savedInstanceState == null) { //prevents rewriting the date if there is a saved state that is NOT null
-            SimpleDateFormat formatter =
-                    new SimpleDateFormat("MMM d, yyyy", Locale.US);
-
-            inputObservationDate.setText(
-                    formatter.format(new Date())
-            );
-        }
 
         //Onclick listeners to input/edit the different  dates.
-        //Note: Storing observation date lowkey does not make sense, we edit this LATERRR frick
-        inputObservationDate.setOnClickListener(v -> {
-            showDatePickerDialog(
-                    inputObservationDate,
-                    "Select Observation Date"
-            );
-        });
-
         inputLEADate.setOnClickListener(v -> {
             showDatePickerDialog(
                     inputLEADate,
-                    "Select LEA Arrest Date"
+                    getString(R.string.select_lea_date)
             );
         });
 
         inputCommitmentDate.setOnClickListener(v -> {
             showDatePickerDialog(
                     inputCommitmentDate,
-                    commitmentDateLabel.getText().toString()
+                    getString(R.string.commitment_date)
             );
         });
 
@@ -164,9 +136,9 @@ public class newEntryActivity extends AppCompatActivity {
         //Basically removes a percentage of an inmate's deduction based on different scenarios
         //which are presented here
         String[] stalOptions = {
-                "None",
-                "Returned After a Disaster (20%)",
-                "Did Not Leave (40%)"
+                getString(R.string.stal_none),
+                getString(R.string.stal_returned),
+                getString(R.string.stal_did_not_leave)
         };
 
         ArrayAdapter<String> stalAdapter = new ArrayAdapter<>(
@@ -180,25 +152,6 @@ public class newEntryActivity extends AppCompatActivity {
         );
 
         inputSTAL.setAdapter(stalAdapter);
-
-        //IF not committed to jail
-        //need to change the text from jail commitment date to prison commitment date
-        //TODO: Check how this changes the calculations as well
-        committedSwitch.setOnCheckedChangeListener(
-                (buttonView, isChecked) -> {
-
-                    if (isChecked) {
-                        commitmentDateLabel.setText(
-                                "Prison Commitment Date"
-                        );
-                    }
-                    else {
-                        commitmentDateLabel.setText(
-                                "Jail Commitment Date"
-                        );
-                    }
-                }
-        );
 
         //Along with subtracting the other time allowances
         //This function means that it should also not accept inputs
@@ -226,8 +179,12 @@ public class newEntryActivity extends AppCompatActivity {
                         .build();
 
         materialDatePicker.addOnPositiveButtonClickListener(selection -> {
-            //updates the displayed date inside the text box based on what is chosen
-            target.setText(materialDatePicker.getHeaderText());
+            // Use the same stored date format as Edit Profile and Dashboard.
+            LocalDate selected = Instant.ofEpochMilli(selection)
+                    .atZone(ZoneOffset.UTC)
+                    .toLocalDate();
+            DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("MMM d, uuuu", Locale.US);
+            target.setText(selected.format(dateFormatter));
         });
 
         materialDatePicker.show(
@@ -263,7 +220,7 @@ public class newEntryActivity extends AppCompatActivity {
 
             Snackbar.make(
                     layout,
-                    "First Name cannot be empty!",
+                    getString(R.string.first_name_required),
                     Snackbar.LENGTH_LONG
             ).show();
 
@@ -279,7 +236,7 @@ public class newEntryActivity extends AppCompatActivity {
 
             Snackbar.make(
                     layout,
-                    "Last Name cannot be empty!",
+                    getString(R.string.last_name_required),
                     Snackbar.LENGTH_LONG
             ).show();
 
@@ -291,22 +248,11 @@ public class newEntryActivity extends AppCompatActivity {
 
 
         //Validating all dates
-        if (inputObservationDate.getText().toString().isEmpty()) {
-
-            Snackbar.make(
-                    layout,
-                    "Observation Date cannot be empty!",
-                    Snackbar.LENGTH_LONG
-            ).show();
-
-            return;
-        }
-
         if (inputLEADate.getText().toString().isEmpty()) {
 
             Snackbar.make(
                     layout,
-                    "LEA Arrest Date cannot be empty!",
+                    getString(R.string.lea_required),
                     Snackbar.LENGTH_LONG
             ).show();
 
@@ -317,16 +263,13 @@ public class newEntryActivity extends AppCompatActivity {
 
             Snackbar.make(
                     layout,
-                    "Commitment Date cannot be empty!",
+                    getString(R.string.commitment_required),
                     Snackbar.LENGTH_LONG
             ).show();
 
             return;
         }
 
-
-        profile.observationDate =
-                inputObservationDate.getText().toString();
 
         profile.leaArrestDate =
                 inputLEADate.getText().toString();
@@ -352,7 +295,7 @@ public class newEntryActivity extends AppCompatActivity {
 
             Snackbar.make(
                     layout,
-                    "Minimum Penalty Period cannot be empty!",
+                    getString(R.string.min_penalty_required),
                     Snackbar.LENGTH_LONG
             ).show();
 
@@ -378,21 +321,23 @@ public class newEntryActivity extends AppCompatActivity {
 
             Snackbar.make(
                     layout,
-                    "Maximum Penalty Period cannot be empty!",
+                    getString(R.string.max_penalty_required),
                     Snackbar.LENGTH_LONG
             ).show();
 
             return;
         }
 
+        String error = ProfileValidator.validateProfile(profile);
+
+        if (error != null) {
+            //if an error was returned by the validation method
+            Snackbar.make(layout, UiText.getValidationText(this, error), Snackbar.LENGTH_LONG).show();
+            //shows the specific error message from the validation method
+            return;
+        }
 
         //saving how the switches are triggered
-        profile.notCommittedToJail =
-                committedSwitch.isChecked();
-
-        profile.disqualifiedForCPI =
-                disqualifiedCPISwitch.isChecked();
-
         profile.disqualifiedForTimeAllowances =
                 disqualifiedTASwitch.isChecked();
 
@@ -423,9 +368,6 @@ public class newEntryActivity extends AppCompatActivity {
         profile.deductionDays =
                 getIntOrZero(inputDeductionRaw);
 
-        profile.timeGapDays =
-                getIntOrZero(inputTimeGap);
-
 
         profile.image_path = "";
 
@@ -443,5 +385,14 @@ public class newEntryActivity extends AppCompatActivity {
 
     public void goHomeNE(View v){
         finish();
+    }
+    //tooltip method
+    public void showHelp(View v) {
+        new AlertDialog.Builder(this)
+                //gets relevant string based on the tooltip pressed
+                .setMessage(v.getTag().toString())
+                //exit tooltip
+                .setPositiveButton(R.string.ok, null)
+                .show();
     }
 }

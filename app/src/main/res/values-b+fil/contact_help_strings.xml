@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="contact_help_title">HUMINGI NG TULONG</string>
+    <string name="contact_help_intro">Kung may tanong tungkol sa sentensiya, time allowances o posibleng pagkalampas ng takdang paglaya, makipag-ugnayan sa abogado o sa responsableng awtoridad ng kulungan para sa pagsusuri.</string>
+    <string name="contact_help_legal">Tulong legal</string>
+    <string name="contact_help_rights">Mga awtoridad sa pagkakakulong at karapatang pantao</string>
+    <string name="contact_help_pao_name">Public Attorney’s Office (PAO)</string>
+    <string name="contact_help_pao_description">Libreng tulong legal para sa mga kwalipikadong kliyente, kabilang ang mga nakakulong. Humingi ng pagsusuri sa pagkalkula ng sentensiya o posibleng labis na pagkakakulong.</string>
+    <string name="contact_help_pao_details">Hotline: +63 2 8929 9436\nExtension 106/107 (oras ng opisina); 159 (pagkatapos ng oras ng opisina)\nEmail: pao_executive@yahoo.com\nhttps://pao.gov.ph/contact-us/</string>
+    <string name="contact_help_ibp_name">Integrated Bar of the Philippines (IBP)</string>
+    <string name="contact_help_ibp_description">Maaaring tumulong ang National Center for Legal Aid sa mga naghahanap ng tulong legal o referral sa lokal na sangay ng IBP.</string>
+    <string name="contact_help_ibp_details">Tulong legal: +63 2 8631 3013\nEmail: legalaid@ibp.ph\nhttps://ibp.ph/contacts</string>
+    <string name="contact_help_hlaf_name">Humanitarian Legal Assistance Foundation (HLAF)</string>
+    <string name="contact_help_hlaf_description">Organisasyong hindi kumikita na sumusuporta sa mga nakakulong at kanilang pamilya sa pamamagitan ng edukasyon sa karapatan, mga programang naglalayong bawasan ang pagsisikip ng mga kulungan, at mga referral.</string>
+    <string name="contact_help_hlaf_details">Email: info@hlaf.org.ph\nhttps://hlaf.org.ph/contact-us/</string>
+    <string name="contact_help_chr_name">Commission on Human Rights (CHR)</string>
+    <string name="contact_help_chr_description">Iulat ang mga posibleng paglabag sa karapatang pantao, kabilang ang mga alalahanin tungkol sa labag sa batas o matagal na pagkakakulong. Humingi ng tulong sa kanilang public assistance desk.</string>
+    <string name="contact_help_chr_details">Tulong sa publiko: +63 2 8925 3886 (pindutin ang 2)\nMobile: +63 936 068 0982 / +63 920 506 1194\nEmail: publicassistance@chr.gov.ph\nhttps://chr.gov.ph/contact-us/</string>
+    <string name="contact_help_bjmp_name">Bureau of Jail Management and Penology (BJMP)</string>
+    <string name="contact_help_bjmp_description">Para sa mga kulungan ng distrito, lungsod o munisipalidad, makipag-ugnayan sa pasilidad o jail warden tungkol sa mga rekord ng pagkakakulong at pagkalkula ng sentensiya. Maaaring ituro ng pambansang tanggapan ang tamang opisina para sa mga pangkalahatang tanong.</string>
+    <string name="contact_help_bjmp_details">Pambansang tanggapan: +63 2 8927 6383 / +63 2 8927 5505\nEmail: chief@bjmp.gov.ph\nhttps://www.bjmp.gov.ph/</string>
+    <string name="contact_help_bucor_name">Bureau of Corrections (BuCor)</string>
+    <string name="contact_help_bucor_description">Para sa pambansang mga bilangguan at penal farm, makipag-ugnayan sa PDL Documents and Processing Division tungkol sa mga rekord ng pagkakakulong at pagproseso ng paglaya.</string>
+    <string name="contact_help_bucor_details">PDL Documents and Processing Division: +63 2 8856 0053\nEmail: idpd@bucor.gov.ph\nhttps://bucor.gov.ph/?page_id=2338</string>
+    <string name="contact_help_provincial">Para sa kulungan ng lalawigan, makipag-ugnayan sa pamahalaang panlalawigan o sa jail warden na namamahala sa pasilidad.</string>
+    <string name="contact_help_note">Ang Tulungan ay nagbibigay ng pagtataya, hindi opisyal na pagpapasiya ng petsa ng paglaya. Ipa-verify ang mga petsa at allowance sa isang kwalipikadong abogado o responsableng pasilidad. Sinuri ang mga detalye ng contact noong 13 Disyembre 2026; tingnan ang mga opisyal na direktoryo para sa mga update.</string>
+</resources>

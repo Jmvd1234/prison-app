@@ -1,5 +1,13 @@
 package com.example.myapplication;
 
+import static com.example.myapplication.SentenceCalculator.calculateBaseReleaseDate;
+import static com.example.myapplication.SentenceCalculator.getWholeMonthsElapsed;
+import static com.example.myapplication.SentenceCalculator.calculateTASTM;
+import static com.example.myapplication.SentenceCalculator.calculateGCTA;
+import static com.example.myapplication.SentenceCalculator.getTimeRemaining;
+import static com.example.myapplication.SentenceCalculator.getRemainingDays;
+import static com.example.myapplication.SentenceCalculator.getSuggestedAction;
+
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Bundle;
@@ -9,7 +17,6 @@ import android.widget.ArrayAdapter;
 import android.widget.Spinner;
 
 import androidx.activity.EdgeToEdge;
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -21,7 +28,6 @@ import com.example.myapplication.db.Profile;
 import com.example.myapplication.db.ProfileDao;
 
 import java.time.LocalDate;
-import java.time.Period;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
@@ -30,7 +36,7 @@ import java.util.Locale;
 import java.time.temporal.ChronoUnit;
 
 
-public class DashboardActivity extends AppCompatActivity {
+public class DashboardActivity extends LocalizedActivity {
 
     AppDatabase db;
     ProfileDao profileDao;
@@ -108,17 +114,17 @@ public class DashboardActivity extends AppCompatActivity {
 
 
         String[] sortOptions = {
-                "First Name",
-                "Last Name",
-                "Min.Time Remaining",
-                "Max. Time Remaining",
-                "LEA Arrest Date"
+                getString(R.string.first_name),
+                getString(R.string.last_name),
+                getString(R.string.sort_min_time),
+                getString(R.string.sort_max_time),
+                getString(R.string.lea_arrest_date)
         };
 
 
         String[] orderOptions = {
-                "Ascending",
-                "Descending"
+                getString(R.string.ascending),
+                getString(R.string.descending)
         };
 
 
@@ -208,17 +214,13 @@ public class DashboardActivity extends AppCompatActivity {
     private void setUpProfileModels() {
 
         List<Profile> profileList = profileDao.getProfilesByUserID(sp.getLong("currentUserID", -1));
+        LocalDate observationDate = LocalDate.now();
 
 
         for (Profile profile : profileList) {
 
 
             //dates
-            LocalDate observationDate =
-                    stringToDate(
-                            profile.observationDate
-                    );
-
             LocalDate leaArrestDate =
                     stringToDate(
                             profile.leaArrestDate
@@ -228,6 +230,12 @@ public class DashboardActivity extends AppCompatActivity {
                     stringToDate(
                             profile.commitmentDate
                     );
+
+            int stalPercent = 0; //initializes stal with 0 default
+
+            if (!profile.disqualifiedForTimeAllowances) {
+                stalPercent = profile.stalPercent;
+            } //stal is 0 if disqualified, otherwise uses what's stored
 
             long leaDays =
                     ChronoUnit.DAYS.between(
@@ -248,7 +256,8 @@ public class DashboardActivity extends AppCompatActivity {
                             leaDays,
                             profile.minYears,
                             profile.minMonths,
-                            profile.minDays
+                            profile.minDays,
+                            stalPercent
                     );
 
 
@@ -258,7 +267,8 @@ public class DashboardActivity extends AppCompatActivity {
                             leaDays,
                             profile.maxYears,
                             profile.maxMonths,
-                            profile.maxDays
+                            profile.maxDays,
+                            stalPercent
                     );
 
 
@@ -270,19 +280,21 @@ public class DashboardActivity extends AppCompatActivity {
                     );
 
 
-            //calculating deductions
-            long tastmDays = calculateTASTM(wholeMonthsElapsed);
+            long totalAllowanceDays = 0;
 
-            long gctaDays = calculateGCTA(wholeMonthsElapsed);
+            if (!profile.disqualifiedForTimeAllowances) {
+                //is someone is disqualified for time allowances, this will just not get added/not execute
+                long tastmDays = calculateTASTM(wholeMonthsElapsed);
+                long gctaDays = calculateGCTA(wholeMonthsElapsed);
 
-
-            long totalAllowanceDays = tastmDays + gctaDays;
+                totalAllowanceDays = tastmDays + gctaDays;
+            }
 
 
             //Days added back
             // These increase the amount of time before release.
 
-            long addedDays = (long) profile.deductionDays + profile.timeGapDays;
+            long addedDays = profile.deductionDays;
 
 
             //adjusted release dates
@@ -361,7 +373,6 @@ public class DashboardActivity extends AppCompatActivity {
                             profile.leaArrestDate,
 
                             profile.commitmentDate,
-                            profile.notCommittedToJail,
 
                             minimumTimeRemaining,
                             maximumTimeRemaining,
@@ -389,335 +400,6 @@ public class DashboardActivity extends AppCompatActivity {
                 date,
                 dateFormatter
         );
-    }
-
-
-    // =========================================================
-    // BASE RELEASE DATE
-    // =========================================================
-
-    private LocalDate calculateBaseReleaseDate(
-            LocalDate commitmentDate,
-            long leaDays,
-            int years,
-            int months,
-            int days) {
-
-        /*
-         * Anniversary method.
-         *
-         * Example:
-         *
-         * Sep 20, 2026 + 1 year
-         * becomes Sep 20, 2027,
-         *
-         * rather than simply adding 365 days.
-         */
-
-        return commitmentDate
-                .plusYears(years)
-                .plusMonths(months)
-                .plusDays(days)
-                .minusDays(leaDays);
-    }
-
-
-    // =========================================================
-    // WHOLE MONTHS ELAPSED
-    // =========================================================
-
-    private long getWholeMonthsElapsed(
-            LocalDate commitmentDate,
-            LocalDate observationDate) {
-
-        /*
-         * If the observation date is before commitment,
-         * no allowance months have elapsed yet.
-         */
-
-        if (observationDate.isBefore(
-                commitmentDate)) {
-
-            return 0;
-        }
-
-
-        /*
-         * First calculate the rough difference
-         * in calendar months.
-         */
-
-        long months =
-                (
-                        observationDate.getYear()
-                                - commitmentDate.getYear()
-                ) * 12L
-
-                        + observationDate.getMonthValue()
-                        - commitmentDate.getMonthValue();
-
-
-        /*
-         * Then check whether the anniversary for
-         * that month has actually occurred.
-         *
-         * Example:
-         *
-         * Jan 15 -> Feb 14
-         * = 0 complete months
-         *
-         * Jan 15 -> Feb 15
-         * = 1 complete month
-         */
-
-        LocalDate anniversary =
-                commitmentDate.plusMonths(
-                        months
-                );
-
-
-        if (anniversary.isAfter(
-                observationDate)) {
-
-            months--;
-        }
-
-
-        return Math.max(
-                months,
-                0
-        );
-    }
-
-
-    // =========================================================
-    // TASTM
-    // =========================================================
-
-    private long calculateTASTM(
-            long wholeMonthsElapsed) {
-
-        /*
-         * Current app model:
-         *
-         * 15 days of TASTM for every complete
-         * qualifying month.
-         */
-
-        return wholeMonthsElapsed * 15;
-    }
-
-
-    // =========================================================
-    // GCTA
-    // =========================================================
-
-    private long calculateGCTA(
-            long wholeMonthsElapsed) {
-
-        long monthsRemaining =
-                wholeMonthsElapsed;
-
-        long gctaDays = 0;
-
-
-        // -------------------------
-        // MONTHS 1 - 24
-        // 20 days per month
-        // -------------------------
-
-        long firstTier =
-                Math.min(
-                        monthsRemaining,
-                        24
-                );
-
-        gctaDays +=
-                firstTier * 20;
-
-        monthsRemaining -=
-                firstTier;
-
-
-        // -------------------------
-        // MONTHS 25 - 60
-        // 23 days per month
-        // -------------------------
-
-        if (monthsRemaining > 0) {
-
-            // Months 25 through 60
-            // = 36 months total
-
-            long secondTier =
-                    Math.min(
-                            monthsRemaining,
-                            36
-                    );
-
-            gctaDays +=
-                    secondTier * 23;
-
-            monthsRemaining -=
-                    secondTier;
-        }
-
-
-        // -------------------------
-        // MONTHS 61 - 120
-        // 25 days per month
-        // -------------------------
-
-        if (monthsRemaining > 0) {
-
-            // Months 61 through 120
-            // = 60 months total
-
-            long thirdTier =
-                    Math.min(
-                            monthsRemaining,
-                            60
-                    );
-
-            gctaDays +=
-                    thirdTier * 25;
-
-            monthsRemaining -=
-                    thirdTier;
-        }
-
-
-        // -------------------------
-        // MONTH 121 ONWARDS
-        // 30 days per month
-        // -------------------------
-
-        if (monthsRemaining > 0) {
-
-            gctaDays +=
-                    monthsRemaining * 30;
-        }
-
-
-        return gctaDays;
-    }
-
-
-    // =========================================================
-    // DISPLAYED SIGNED TIME REMAINING
-    // =========================================================
-
-    private String getTimeRemaining(
-            LocalDate observationDate,
-            LocalDate releaseDate) {
-
-        boolean overdue =
-                releaseDate.isBefore(
-                        observationDate
-                );
-
-
-        Period difference;
-
-
-        /*
-         * Period.between() works best when the
-         * earlier date is supplied first.
-         *
-         * We therefore reverse the dates for
-         * overdue profiles and add the negative
-         * sign ourselves.
-         */
-
-        if (overdue) {
-
-            difference =
-                    Period.between(
-                            releaseDate,
-                            observationDate
-                    );
-        }
-
-        else {
-
-            difference =
-                    Period.between(
-                            observationDate,
-                            releaseDate
-                    );
-        }
-
-
-        String sign =
-                overdue ? "-" : "";
-
-
-        return sign
-                + difference.getYears() + "y, "
-                + difference.getMonths() + "m, "
-                + difference.getDays() + "d";
-    }
-
-
-    // =========================================================
-    // NUMERIC SIGNED TIME REMAINING
-    // =========================================================
-
-    private long getRemainingDays(
-            LocalDate observationDate,
-            LocalDate releaseDate) {
-
-        /*
-         * ChronoUnit returns:
-         *
-         * positive -> future release
-         * zero     -> release today
-         * negative -> overdue
-         */
-
-        return ChronoUnit.DAYS.between(
-                observationDate,
-                releaseDate
-        );
-    }
-
-
-    // =========================================================
-    // SUGGESTED ACTION
-    // =========================================================
-
-    private String getSuggestedAction(
-            long minimumRemainingDays,
-            long maximumRemainingDays) {
-
-        /*
-         * These are workflow suggestions only.
-         *
-         * Maximum <= 0:
-         * both estimated dates have passed.
-         *
-         * Minimum <= 0 but Maximum > 0:
-         * profile is somewhere between the two
-         * calculated limits.
-         *
-         * Otherwise:
-         * neither calculated date has arrived.
-         */
-
-        if (maximumRemainingDays <= 0) {
-
-            return "Contact Authorities";
-        }
-
-        else if (minimumRemainingDays <= 0) {
-
-            return "Review Case";
-        }
-
-        else {
-
-            return "Stand By";
-        }
     }
 
 
@@ -801,7 +483,7 @@ public class DashboardActivity extends AppCompatActivity {
                 // -------------------------
 
                 if (sortType.equals(
-                        "First Name")) {
+                        getString(R.string.first_name))) {
 
                     comparisonResult =
                             first.getFirstName()
@@ -816,7 +498,7 @@ public class DashboardActivity extends AppCompatActivity {
                 // -------------------------
 
                 else if (sortType.equals(
-                        "Last Name")) {
+                        getString(R.string.last_name))) {
 
                     comparisonResult =
                             first.getLastName()
@@ -831,7 +513,7 @@ public class DashboardActivity extends AppCompatActivity {
                 // -------------------------
 
                 else if (sortType.equals(
-                        "Minimum Time Remaining")) {
+                        getString(R.string.sort_min_time))) {
 
                     comparisonResult =
                             Long.compare(
@@ -846,7 +528,7 @@ public class DashboardActivity extends AppCompatActivity {
                 // -------------------------
 
                 else if (sortType.equals(
-                        "Maximum Time Remaining")) {
+                        getString(R.string.sort_max_time))) {
 
                     comparisonResult =
                             Long.compare(
@@ -861,7 +543,7 @@ public class DashboardActivity extends AppCompatActivity {
                 // -------------------------
 
                 else if (sortType.equals(
-                        "LEA Arrest Date")) {
+                        getString(R.string.lea_arrest_date))) {
 
                     LocalDate firstDate =
                             stringToDate(
@@ -890,7 +572,7 @@ public class DashboardActivity extends AppCompatActivity {
 
 
                 if (order.equals(
-                        "Ascending")) {
+                        getString(R.string.ascending))) {
 
                     shouldSwap =
                             comparisonResult > 0;

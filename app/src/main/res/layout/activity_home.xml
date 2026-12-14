@@ -9,6 +9,7 @@
     tools:context=".HomeActivity">
 
     <LinearLayout
+        android:id="@+id/homeHeader"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
@@ -43,22 +44,27 @@
             android:src="@drawable/outline_arrow_back_24" />
     </LinearLayout>
 
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        app:layout_constraintTop_toBottomOf="@id/homeHeader"
+        app:layout_constraintBottom_toTopOf="@id/languageSwitchButton"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
     <LinearLayout
-        android:layout_width="360dp"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center"
-        android:orientation="vertical"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
+        android:orientation="vertical">
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textColor="@color/black"
             android:textStyle="bold"
-            android:text="HOME"
+            android:text="@string/screen_home"
             android:textSize="35sp"
             />
 
@@ -67,7 +73,7 @@
             android:layout_height="wrap_content"
             android:textColor="@color/black"
             android:textStyle="bold"
-            android:text="About"
+            android:text="@string/about"
             android:textSize="20sp"
             android:layout_marginTop="20dp"
             />
@@ -104,15 +110,31 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent">
 
-            <TextView
+            <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textColor="@color/black"
-                android:textStyle="bold"
-                android:text="Dashboard"
-                android:textSize="20sp"
                 android:layout_marginTop="5dp"
-                />
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/black"
+                    android:textStyle="bold"
+                    android:text="@string/dashboard"
+                    android:textSize="20sp" />
+
+                <ImageButton
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:padding="8dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:src="@drawable/outline_info_24"
+                    android:contentDescription="@string/info_dashboard"
+                    android:tag="@string/tooltip_dashboard"
+                    android:onClick="showHelp" />
+            </LinearLayout>
 
             <ImageButton
                 android:id="@+id/dashboardButton"
@@ -137,15 +159,31 @@
             android:layout_marginHorizontal="10dp">
 
 
-            <TextView
+            <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textColor="@color/black"
-                android:textStyle="bold"
-                android:text="New Entry"
-                android:textSize="20sp"
                 android:layout_marginTop="5dp"
-                />
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/black"
+                    android:textStyle="bold"
+                    android:text="@string/new_entry"
+                    android:textSize="20sp" />
+
+                <ImageButton
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:padding="8dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:src="@drawable/outline_info_24"
+                    android:contentDescription="@string/info_new_entry"
+                    android:tag="@string/tooltip_new_entry"
+                    android:onClick="showHelp" />
+            </LinearLayout>
 
             <ImageButton
                 android:id="@+id/newEntryButton"
@@ -160,17 +198,48 @@
 
     </LinearLayout>
 
-        <androidx.appcompat.widget.AppCompatButton
-            android:id="@+id/contactHelpButton"
+        <LinearLayout
             android:layout_width="320dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            android:background="@drawable/login_title"
-            android:onClick="contact_help"
-            android:paddingVertical="10dp"
-            android:text="CONTACT HELP"
-            android:textSize="30sp"
-            android:textStyle="bold" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/contactHelpButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/login_title"
+                android:onClick="contact_help"
+                android:paddingVertical="10dp"
+                android:text="@string/contact_help_title"
+                android:textSize="30sp"
+                android:textStyle="bold" />
+
+            <ImageButton
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:padding="8dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/outline_info_24"
+                android:contentDescription="@string/info_contact_help"
+                android:tag="@string/tooltip_contact_help"
+                android:onClick="showHelp" />
+        </LinearLayout>
 
     </LinearLayout>
+    </ScrollView>
+
+
+    <include
+        android:id="@+id/languageSwitchButton"
+        layout="@layout/language_switch_button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -11,10 +11,10 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="56dp"
         android:gravity="center"
         android:orientation="vertical"
         app:layout_constraintBaseline_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@+id/linearLayout2"
         app:layout_constraintTop_toTopOf="parent"
         tools:layout_editor_absoluteX="-193dp">
 
@@ -31,12 +31,6 @@
             android:textSize="30sp"
             android:textStyle="bold" />
 
-        <ImageView
-            android:layout_width="160dp"
-            android:layout_height="160dp"
-            android:layout_marginTop="5dp"
-            android:src="@drawable/placeholder_icon" />
-
 
     </LinearLayout>
 
@@ -48,7 +42,7 @@
         android:background="@drawable/credentials_background"
         android:gravity="center"
         android:orientation="vertical"
-        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintBottom_toBottomOf="@id/languageSwitchButton"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
@@ -57,7 +51,7 @@
             android:id="@+id/signInUsername"
             android:layout_width="300dp"
             android:layout_height="wrap_content"
-            android:hint="Username"
+            android:hint="@string/username"
             android:textColor="@color/black"
             android:textColorHint="@color/black"
             android:textSize="20sp" />
@@ -66,7 +60,7 @@
             android:id="@+id/signInPassword"
             android:layout_width="300dp"
             android:layout_height="wrap_content"
-            android:hint="Password"
+            android:hint="@string/password"
             android:paddingTop="18dp"
             android:textColor="@color/black"
             android:textColorHint="@color/black"
@@ -79,7 +73,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="7dp"
             android:layout_marginBottom="5dp"
-            android:text="New User? Register Account"
+            android:text="@string/register_prompt"
             android:clickable="true"
             android:focusable="true"/>
 
@@ -100,10 +94,21 @@
             android:layout_height="wrap_content"
             android:backgroundTint="#efc065"
             android:onClick="signIn"
-            android:text="Sign In"
+            android:text="@string/sign_in"
             android:textColor="@color/black"
             android:textSize="30sp" />
     </LinearLayout>
 
+
+
+    <include
+        android:id="@+id/languageSwitchButton"
+        layout="@layout/language_switch_button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

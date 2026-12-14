@@ -5,6 +5,7 @@ import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -63,74 +64,48 @@ public class Profile_RecyclerViewAdapter
         //profile details
         holder.imageView.setImageResource(profile.getImage());
 
-        holder.firstName.setText("First Name: " + profile.getFirstName());
+        holder.firstName.setText(context.getString(R.string.profile_first_name, profile.getFirstName()));
 
-        holder.lastName.setText("Last Name: " + profile.getLastName());
+        holder.lastName.setText(context.getString(R.string.profile_last_name, profile.getLastName()));
 
 
         //dates:
-        holder.leaArrestDate.setText("LEA Arrest Date: " + profile.getLEAArrestDate());
+        holder.leaArrestDate.setText(context.getString(R.string.profile_lea_date, profile.getLEAArrestDate()));
 
 
-        if (profile.isNotCommittedToJail()) {
-            holder.commitmentDate.setText("Prison Commitment Date: \n" + profile.getCommitmentDate());
-
-        }
-        else {
-
-            holder.commitmentDate.setText("Jail Commitment Date: \n" + profile.getCommitmentDate());
-        }
+        holder.commitmentDate.setText(context.getString(
+                R.string.profile_commitment_date, profile.getCommitmentDate()));
 
 
         //time remaining
-        holder.minTime.setText("Minimum Time Remaining: \n" + profile.getMinTimeRemaining() + " OR "  + profile.getMinRemainingDays() + " Days ");
+        holder.minTime.setText(context.getString(R.string.profile_min_time, UiText.getDurationText(context, profile.getMinTimeRemaining()), profile.getMinRemainingDays()));
 
-        holder.maxTime.setText("Maximum Time Remaining: \n" + profile.getMaxTimeRemaining() + " OR "  + profile.getMaxRemainingDays() + " Days ");
+        holder.maxTime.setText(context.getString(R.string.profile_max_time, UiText.getDurationText(context, profile.getMaxTimeRemaining()), profile.getMaxRemainingDays()));
 
 
         //suggested action
-        holder.suggestedAction.setText("Action: " + profile.getSuggestedAction());
+        holder.suggestedAction.setText(context.getString(R.string.profile_action, UiText.getActionText(context, profile.getSuggestedAction())));
 
 
 
-        //allowing you to edit the profile when you click the image
-        //and sending the already present profileID to the new intent
-        holder.imageView.setOnClickListener(v -> {
+        holder.editEntryButton.setOnClickListener(v ->
+                openProfileActivity(holder, editProfileActivity.class));
 
-            int currentPosition =
-                    holder.getBindingAdapterPosition();
+        holder.viewBreakdownButton.setOnClickListener(v ->
+                openProfileActivity(holder, breakdownActivity.class));
+    }
 
-            if (currentPosition
-                    == RecyclerView.NO_POSITION) {
-                return;
-            }
+    private void openProfileActivity(MyViewHolder holder, Class<?> activityClass) {
+        int currentPosition = holder.getBindingAdapterPosition();
 
-            profileModel clickedProfile =
-                    profileModels.get(currentPosition);
+        if (currentPosition == RecyclerView.NO_POSITION) {
+            return;
+        }
 
-            Intent intent =
-                    new Intent(
-                            context,
-                            editProfileActivity.class
-                    );
-
-            intent.putExtra(
-                    "profileID",
-                    clickedProfile.getProfileID()
-            );
-
-            context.startActivity(intent);
-        });
-
-
-        /*
-         * expandBreakdown currently has no click listener.
-         *
-         * Later:
-         * View Breakdown ▼
-         *
-         * will expand/collapse the calculation details.
-         */
+        profileModel clickedProfile = profileModels.get(currentPosition);
+        Intent intent = new Intent(context, activityClass);
+        intent.putExtra("profileID", clickedProfile.getProfileID());
+        context.startActivity(intent);
     }
 
 
@@ -156,8 +131,8 @@ public class Profile_RecyclerViewAdapter
 
         TextView suggestedAction;
 
-        TextView exportPDF;
-        TextView expandBreakdown;
+        Button editEntryButton;
+        Button viewBreakdownButton;
 
 
         //holds all the different views for one recycler view row
@@ -207,14 +182,14 @@ public class Profile_RecyclerViewAdapter
                             R.id.actionBox
                     );
 
-            exportPDF =
+            editEntryButton =
                     itemView.findViewById(
-                            R.id.exportPDFBox
+                            R.id.editEntryButton
                     );
 
-            expandBreakdown =
+            viewBreakdownButton =
                     itemView.findViewById(
-                            R.id.expandBreakdownBox
+                            R.id.viewBreakdownButton
                     );
         }
     }

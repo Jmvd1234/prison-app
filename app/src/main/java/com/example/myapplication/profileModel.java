@@ -10,7 +10,6 @@ public class profileModel {
     private String leaArrestDate;
 
     private String commitmentDate;
-    private boolean notCommittedToJail;
 
     private String minTimeRemaining;
     private String maxTimeRemaining;
@@ -29,7 +28,6 @@ public class profileModel {
             String lastName,
             String leaArrestDate,
             String commitmentDate,
-            boolean notCommittedToJail,
             String minTimeRemaining,
             String maxTimeRemaining,
             long minRemainingDays,
@@ -45,7 +43,6 @@ public class profileModel {
         this.leaArrestDate = leaArrestDate;
 
         this.commitmentDate = commitmentDate;
-        this.notCommittedToJail = notCommittedToJail;
 
         this.minTimeRemaining = minTimeRemaining;
         this.maxTimeRemaining = maxTimeRemaining;
@@ -77,10 +74,6 @@ public class profileModel {
 
     public String getCommitmentDate() {
         return commitmentDate;
-    }
-
-    public boolean isNotCommittedToJail() {
-        return notCommittedToJail;
     }
 
     public String getMinTimeRemaining() {

@@ -46,8 +46,8 @@
                     android:layout_width="125dp"
                     android:layout_height="125dp"
 
-                    android:clickable="true"
-                    android:focusable="true"
+                    android:clickable="false"
+                    android:focusable="false"
 
                     tools:srcCompat="@tools:sample/avatars" />
 
@@ -55,6 +55,7 @@
 
 
             <LinearLayout
+                android:id="@+id/profileDetails"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
 
@@ -65,8 +66,7 @@
 
                 app:layout_constraintStart_toEndOf="@id/imageCard"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintBottom_toBottomOf="parent">
+                app:layout_constraintTop_toTopOf="parent">
 
 
                 <TextView
@@ -74,7 +74,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
 
-                    android:text="First Name: John"
+                    android:text="@string/preview_first_name"
                     android:textColor="@color/black"
                     android:textStyle="bold" />
 
@@ -84,7 +84,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
 
-                    android:text="Last Name: Doe"
+                    android:text="@string/preview_last_name"
                     android:textColor="@color/black"
                     android:textStyle="bold" />
 
@@ -94,7 +94,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
 
-                    android:text="LEA Arrest Date: Jan 24, 1980"
+                    android:text="@string/preview_lea"
                     android:textColor="@color/black"
                     android:textStyle="bold" />
 
@@ -104,7 +104,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
 
-                    android:text="Jail Commitment Date: \nJan 26, 1980"
+                    android:text="@string/preview_commitment"
                     android:textColor="@color/black"
                     android:textStyle="bold" />
 
@@ -114,7 +114,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
 
-                    android:text="Minimum Time Remaining: \nN/A"
+                    android:text="@string/preview_min"
                     android:textColor="@color/black"
                     android:textStyle="bold" />
 
@@ -124,7 +124,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
 
-                    android:text="Maximum Time Remaining: \nN/A"
+                    android:text="@string/preview_max"
                     android:textColor="@color/black"
                     android:textStyle="bold" />
 
@@ -134,47 +134,58 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
 
-                    android:text="Action: Stand By"
+                    android:text="@string/preview_action"
                     android:textColor="@color/black"
                     android:textStyle="bold" />
 
 
-                <LinearLayout
-                    android:layout_width="match_parent"
+            </LinearLayout>
+
+            <androidx.constraintlayout.widget.Barrier
+                android:id="@+id/profileDetailsBottom"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:barrierDirection="bottom"
+                app:constraint_referenced_ids="imageCard,profileDetails" />
+
+            <LinearLayout
+                android:layout_marginVertical="10dp"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:layout_marginHorizontal="10dp"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="10dp"
+                app:layout_constraintTop_toBottomOf="@id/profileDetailsBottom"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent">
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/editEntryButton"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="8dp"
+                    android:background="@drawable/credentials_background"
+                    android:text="@string/edit_entry"
+                    android:textStyle="bold"
+                    android:textSize="18sp"
+                    android:textColor="@color/white" />
 
-                    android:orientation="horizontal"
-                    android:gravity="center"
-
-                    android:paddingTop="10dp">
-
-
-                    <TextView
-                        android:id="@+id/exportPDFBox"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-
-                        android:layout_weight="1"
-                        android:gravity="left"
-
-                        android:text="Export PDF"
-                        android:textColor="@color/black"
-                        android:textStyle="bold|italic" />
-
-
-                    <TextView
-                        android:id="@+id/expandBreakdownBox"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-
-                        android:layout_weight="1"
-                        android:gravity="right"
-
-                        android:text="View Breakdown ▼"
-                        android:textColor="@color/black"
-                        android:textStyle="bold|italic" />
-
-                </LinearLayout>
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/viewBreakdownButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/credentials_background"
+                    android:text="@string/view_breakdown"
+                    android:textStyle="bold"
+                    android:textSize="18sp"
+                    android:textColor="@color/white" />
 
             </LinearLayout>
 

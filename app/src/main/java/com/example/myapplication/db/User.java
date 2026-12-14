@@ -13,7 +13,10 @@ public class User {
     @ColumnInfo(name="username")
     public String username;
 
-   @ColumnInfo(name="password")
-    //REALLY BAD NEED TO CHANGE TO HASHING JUST TO GET THIS TEST SHIT OFF THE GROUND
-    public String password;
+   @ColumnInfo(name="passwordHash")
+    public byte[] passwordHash;
+
+   @ColumnInfo(name="salt")
+    public byte[] salt;
+
 }

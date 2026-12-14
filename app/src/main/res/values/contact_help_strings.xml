@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="contact_help_title">CONTACT HELP</string>
+    <string name="contact_help_intro">If you have questions about a sentence, time allowances or a possible overdue release, contact a lawyer or the responsible detention authority for a review.</string>
+    <string name="contact_help_legal">Legal assistance</string>
+    <string name="contact_help_rights">Detention and human rights authorities</string>
+    <string name="contact_help_pao_name">Public Attorney’s Office (PAO)</string>
+    <string name="contact_help_pao_description">Free legal assistance for eligible clients, including people in detention. Ask a public attorney to review a sentence computation or possible overdetention.</string>
+    <string name="contact_help_pao_details">Hotline: +63 2 8929 9436\nExtensions 106/107 (office hours); 159 (after hours)\nEmail: pao_executive@yahoo.com\nhttps://pao.gov.ph/contact-us/</string>
+    <string name="contact_help_ibp_name">Integrated Bar of the Philippines (IBP)</string>
+    <string name="contact_help_ibp_description">The National Center for Legal Aid can help people seeking legal assistance or referrals to a local IBP chapter.</string>
+    <string name="contact_help_ibp_details">Legal aid: +63 2 8631 3013\nEmail: legalaid@ibp.ph\nhttps://ibp.ph/contacts</string>
+    <string name="contact_help_hlaf_name">Humanitarian Legal Assistance Foundation (HLAF)</string>
+    <string name="contact_help_hlaf_description">Non-profit organization supporting people in detention and their families through rights education, jail decongestion programs and referrals.</string>
+    <string name="contact_help_hlaf_details">Email: info@hlaf.org.ph\nhttps://hlaf.org.ph/contact-us/</string>
+    <string name="contact_help_chr_name">Commission on Human Rights (CHR)</string>
+    <string name="contact_help_chr_description">Report possible human rights violations, including concerns about unlawful or prolonged detention. Request assistance through its public assistance desk.</string>
+    <string name="contact_help_chr_details">Public assistance: +63 2 8925 3886 (press 2)\nMobile: +63 936 068 0982 / +63 920 506 1194\nEmail: publicassistance@chr.gov.ph\nhttps://chr.gov.ph/contact-us/</string>
+    <string name="contact_help_bjmp_name">Bureau of Jail Management and Penology (BJMP)</string>
+    <string name="contact_help_bjmp_description">For district, city or municipal jails, contact the facility or its jail warden about detention records and sentence computation. The national headquarters can direct general inquiries.</string>
+    <string name="contact_help_bjmp_details">National headquarters: +63 2 8927 6383 / +63 2 8927 5505\nEmail: chief@bjmp.gov.ph\nhttps://www.bjmp.gov.ph/</string>
+    <string name="contact_help_bucor_name">Bureau of Corrections (BuCor)</string>
+    <string name="contact_help_bucor_description">For national prisons and penal farms, contact the PDL Documents and Processing Division about confinement records and release processing.</string>
+    <string name="contact_help_bucor_details">PDL Documents and Processing Division: +63 2 8856 0053\nEmail: idpd@bucor.gov.ph\nhttps://bucor.gov.ph/?page_id=2338</string>
+    <string name="contact_help_provincial">For a provincial jail, contact the provincial government or the jail warden responsible for that facility.</string>
+    <string name="contact_help_note">Tulungan provides estimates, not official release determinations. Verify dates and allowances with a qualified lawyer or the responsible facility. Contact details checked 13 December 2026; consult the linked official directories for updates.</string>
+</resources>

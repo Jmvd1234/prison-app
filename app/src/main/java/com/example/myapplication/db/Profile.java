@@ -25,7 +25,6 @@ public class Profile {
     public String firstName;
     public String lastName;
 
-    public String observationDate;
     public String leaArrestDate;
     public String commitmentDate;
 
@@ -37,14 +36,11 @@ public class Profile {
     public int maxMonths;
     public int maxDays;
 
-    public boolean notCommittedToJail;
-    public boolean disqualifiedForCPI;
     public boolean disqualifiedForTimeAllowances;
 
     public int stalPercent;
 
     public int deductionDays;
-    public int timeGapDays;
 
     public long userID;
 

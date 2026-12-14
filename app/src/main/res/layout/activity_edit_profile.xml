@@ -52,7 +52,7 @@
         android:fillViewport="true"
 
         app:layout_constraintTop_toBottomOf="@id/header"
-        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintBottom_toBottomOf="@id/languageSwitchButton"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
@@ -72,7 +72,7 @@
                 android:layout_height="wrap_content"
                 android:textColor="@color/black"
                 android:textStyle="bold"
-                android:text="EDIT ENTRY"
+                android:text="@string/screen_edit_entry"
                 android:textSize="35sp"
                 />
 
@@ -91,7 +91,7 @@
                     android:layout_height="170dp"
                     android:clickable="true"
                     android:focusable="true"
-                    android:contentDescription="Upload profile image"
+                    android:contentDescription="@string/upload_profile_image"
                     android:scaleType="centerCrop"
                     android:src="@drawable/outline_account_box_24"
                     app:strokeColor="#999999"
@@ -109,7 +109,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="First Name"
+                        android:text="@string/first_name"
                         android:textColor="@color/black"
                         android:textSize="20sp"/>
                     <EditText
@@ -120,13 +120,13 @@
                         android:layout_marginVertical="5dp"
                         android:paddingStart="7dp"
                         android:textSize="11sp"
-                        android:hint="e.g. John"
+                        android:hint="@string/example_first_name"
                         android:textColor="@color/black"/>
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Last Name"
+                        android:text="@string/last_name"
                         android:textColor="@color/black"
                         android:textSize="20sp"/>
                     <EditText
@@ -137,7 +137,7 @@
                         android:layout_marginVertical="5dp"
                         android:paddingStart="7dp"
                         android:textSize="11sp"
-                        android:hint="e.g. Doe"
+                        android:hint="@string/example_last_name"
                         android:textColor="@color/black"/>
 
 
@@ -159,57 +159,12 @@
                 app:layout_constraintBottom_toBottomOf="parent">
 
                 <TextView
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
                     android:layout_height="wrap_content"
-                    android:text="Observation Date"
+                    android:text="@string/min_penalty_short"
                     android:textColor="@color/black"
                     android:textSize="20sp"/>
-
-                <Space
-                    android:layout_width="0dp"
-                    android:layout_height="0dp"
-                    android:layout_weight="1"/>
-
-                <EditText
-                    android:id="@+id/inputObservationDate"
-                    android:layout_width="120dp"
-                    android:layout_height="32dp"
-                    android:background="@drawable/entertextbox"
-                    android:layout_marginVertical="5dp"
-                    android:paddingStart="7dp"
-                    android:textSize="11sp"
-                    android:hint="mm/dd/yy"
-                    android:focusable="false"
-                    android:clickable="true"
-                    android:inputType="none"
-                    android:textColor="@color/black"/>
-
-            </LinearLayout>
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="4dp"
-                android:background="@android:color/black"
-                android:layout_marginVertical="10dp"/>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintBottom_toBottomOf="parent">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Min. Penalty Period"
-                    android:textColor="@color/black"
-                    android:textSize="20sp"/>
-
-                <Space
-                    android:layout_width="0dp"
-                    android:layout_height="0dp"
-                    android:layout_weight="1"/>
 
                 <EditText
                     android:id="@+id/inputMinYears"
@@ -219,7 +174,7 @@
                     android:layout_marginVertical="5dp"
                     android:paddingStart="7dp"
                     android:textSize="11sp"
-                    android:hint="Years"
+                    android:hint="@string/years"
                     android:inputType="number"
                     android:textColor="@color/black"/>
 
@@ -231,7 +186,7 @@
                     android:layout_marginVertical="5dp"
                     android:paddingStart="7dp"
                     android:textSize="11sp"
-                    android:hint="Months"
+                    android:hint="@string/months"
                     android:inputType="number"
                     android:textColor="@color/black"
                     android:layout_marginStart="5dp"/>
@@ -244,7 +199,7 @@
                     android:layout_marginVertical="5dp"
                     android:paddingStart="7dp"
                     android:textSize="11sp"
-                    android:hint="Days"
+                    android:hint="@string/days"
                     android:inputType="number"
                     android:textColor="@color/black"
                     android:layout_marginStart="5dp"/>
@@ -258,16 +213,12 @@
                 app:layout_constraintBottom_toBottomOf="parent">
 
                 <TextView
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
                     android:layout_height="wrap_content"
-                    android:text="Max. Penalty Period"
+                    android:text="@string/max_penalty_short"
                     android:textColor="@color/black"
                     android:textSize="20sp"/>
-
-                <Space
-                    android:layout_width="0dp"
-                    android:layout_height="0dp"
-                    android:layout_weight="1"/>
 
                 <EditText
                     android:id="@+id/inputMaxYears"
@@ -277,7 +228,7 @@
                     android:layout_marginVertical="5dp"
                     android:paddingStart="7dp"
                     android:textSize="11sp"
-                    android:hint="Years"
+                    android:hint="@string/years"
                     android:inputType="number"
                     android:textColor="@color/black"/>
 
@@ -289,7 +240,7 @@
                     android:layout_marginVertical="5dp"
                     android:paddingStart="7dp"
                     android:textSize="11sp"
-                    android:hint="Months"
+                    android:hint="@string/months"
                     android:inputType="number"
                     android:textColor="@color/black"
                     android:layout_marginStart="5dp"/>
@@ -302,7 +253,7 @@
                     android:layout_marginVertical="5dp"
                     android:paddingStart="7dp"
                     android:textSize="11sp"
-                    android:hint="Days"
+                    android:hint="@string/days"
                     android:inputType="number"
                     android:textColor="@color/black"
                     android:layout_marginStart="5dp"/>
@@ -323,16 +274,22 @@
                 app:layout_constraintBottom_toBottomOf="parent">
 
                 <TextView
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
                     android:layout_height="wrap_content"
-                    android:text="LEA Arrest Date"
+                    android:text="@string/lea_arrest_date"
                     android:textColor="@color/black"
                     android:textSize="20sp"/>
 
-                <Space
-                    android:layout_width="0dp"
-                    android:layout_height="0dp"
-                    android:layout_weight="1"/>
+                <ImageButton
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:padding="8dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:src="@drawable/outline_info_24"
+                    android:contentDescription="@string/info_lea"
+                    android:tag="@string/tooltip_lea"
+                    android:onClick="showHelp" />
 
                 <EditText
                     android:id="@+id/inputLEADate"
@@ -342,7 +299,7 @@
                     android:layout_marginVertical="5dp"
                     android:paddingStart="7dp"
                     android:textSize="11sp"
-                    android:hint="mm/dd/yy"
+                    android:hint="@string/date_hint"
                     android:focusable="false"
                     android:clickable="true"
                     android:inputType="none"
@@ -358,17 +315,22 @@
                 app:layout_constraintBottom_toBottomOf="parent">
 
                 <TextView
-                    android:id="@+id/commitmentDateLabel"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
                     android:layout_height="wrap_content"
-                    android:text="Jail Commitment Date"
+                    android:text="@string/commitment_date"
                     android:textColor="@color/black"
                     android:textSize="20sp"/>
 
-                <Space
-                    android:layout_width="0dp"
-                    android:layout_height="0dp"
-                    android:layout_weight="1"/>
+                <ImageButton
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:padding="8dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:src="@drawable/outline_info_24"
+                    android:contentDescription="@string/info_commitment"
+                    android:tag="@string/tooltip_commitment"
+                    android:onClick="showHelp" />
 
                 <EditText
                     android:id="@+id/inputCommitmentDate"
@@ -378,7 +340,7 @@
                     android:layout_marginVertical="5dp"
                     android:paddingStart="7dp"
                     android:textSize="11sp"
-                    android:hint="mm/dd/yy"
+                    android:hint="@string/date_hint"
                     android:focusable="false"
                     android:clickable="true"
                     android:inputType="none"
@@ -386,36 +348,7 @@
 
             </LinearLayout>
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintBottom_toBottomOf="parent">
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Not Committed To Jail"
-                    android:textColor="@color/black"
-                    android:textSize="20sp"/>
-
-                <Space
-                    android:layout_width="0dp"
-                    android:layout_height="0dp"
-                    android:layout_weight="1"/>
-
-                <com.google.android.material.materialswitch.MaterialSwitch
-                    android:id="@+id/committedSwitch"
-                    layout_width="wrap_content"
-                    layout_height="wrap_content"
-                    android:checked="false"
-                    android:layout_height="10dp"
-                    android:layout_width="60dp"
-                    android:layout_marginVertical="3dp"/>
-
-
-            </LinearLayout>
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -425,47 +358,22 @@
                 app:layout_constraintBottom_toBottomOf="parent">
 
                 <TextView
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
                     android:layout_height="wrap_content"
-                    android:text="Disqualified for CPI"
+                    android:text="@string/disqualified_for_allowances"
                     android:textColor="@color/black"
                     android:textSize="20sp"/>
 
-                <Space
-                    android:layout_width="0dp"
-                    android:layout_height="0dp"
-                    android:layout_weight="1"/>
-
-                <com.google.android.material.materialswitch.MaterialSwitch
-                    android:id="@+id/disqualifiedCPISwitch"
-                    layout_width="wrap_content"
-                    layout_height="wrap_content"
-                    android:checked="false"
-                    android:layout_height="10dp"
-                    android:layout_width="60dp"
-                    android:layout_marginVertical="3dp"/>
-
-
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintBottom_toBottomOf="parent">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Disqualified for Time Allowances"
-                    android:textColor="@color/black"
-                    android:textSize="20sp"/>
-
-                <Space
-                    android:layout_width="0dp"
-                    android:layout_height="0dp"
-                    android:layout_weight="1"/>
+                <ImageButton
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:padding="8dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:src="@drawable/outline_info_24"
+                    android:contentDescription="@string/info_disqualified"
+                    android:tag="@string/tooltip_disqualified"
+                    android:onClick="showHelp" />
 
                 <com.google.android.material.materialswitch.MaterialSwitch
                     android:id="@+id/disqualifiedTASwitch"
@@ -493,16 +401,22 @@
                 app:layout_constraintBottom_toBottomOf="parent">
 
                 <TextView
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
                     android:layout_height="wrap_content"
-                    android:text="STAL (Loyalty Credit)"
+                    android:text="@string/stal_label"
                     android:textColor="@color/black"
                     android:textSize="20sp"/>
 
-                <Space
-                    android:layout_width="0dp"
-                    android:layout_height="0dp"
-                    android:layout_weight="1"/>
+                <ImageButton
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:padding="8dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:src="@drawable/outline_info_24"
+                    android:contentDescription="@string/info_stal"
+                    android:tag="@string/tooltip_stal"
+                    android:onClick="showHelp" />
 
                 <Spinner
                     android:id="@+id/inputSTAL"
@@ -521,16 +435,22 @@
                 app:layout_constraintBottom_toBottomOf="parent">
 
                 <TextView
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
                     android:layout_height="wrap_content"
-                    android:text="Deductions"
+                    android:text="@string/deductions_label"
                     android:textColor="@color/black"
                     android:textSize="20sp"/>
 
-                <Space
-                    android:layout_width="0dp"
-                    android:layout_height="0dp"
-                    android:layout_weight="1"/>
+                <ImageButton
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:padding="8dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:src="@drawable/outline_info_24"
+                    android:contentDescription="@string/info_deductions"
+                    android:tag="@string/tooltip_deductions"
+                    android:onClick="showHelp" />
 
                 <EditText
                     android:id="@+id/inputDeductionRaw"
@@ -540,45 +460,13 @@
                     android:layout_marginVertical="5dp"
                     android:paddingStart="7dp"
                     android:textSize="11sp"
-                    android:hint="Days"
+                    android:hint="@string/days"
                     android:inputType="number"
                     android:textColor="@color/black"/>
 
             </LinearLayout>
 
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintBottom_toBottomOf="parent">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Time Gap on Bail/ATI"
-                    android:textColor="@color/black"
-                    android:textSize="20sp"/>
-
-                <Space
-                    android:layout_width="0dp"
-                    android:layout_height="0dp"
-                    android:layout_weight="1"/>
-
-                <EditText
-                    android:id="@+id/inputTimeGap"
-                    android:layout_width="120dp"
-                    android:layout_height="32dp"
-                    android:background="@drawable/entertextbox"
-                    android:layout_marginVertical="5dp"
-                    android:paddingStart="7dp"
-                    android:textSize="11sp"
-                    android:hint="Days"
-                    android:inputType="number"
-                    android:textColor="@color/black"/>
-
-            </LinearLayout>
 
             <View
                 android:layout_width="match_parent"
@@ -594,7 +482,7 @@
                 android:background="@drawable/credentials_background"
                 android:textStyle="bold"
                 android:textSize="24sp"
-                android:text="SAVE ENTRY"/>
+                android:text="@string/save_entry"/>
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/deleteEntryButton"
                 android:layout_marginTop="10dp"
@@ -603,9 +491,20 @@
                 android:background="@drawable/delete_background"
                 android:textStyle="bold"
                 android:textSize="24sp"
-                android:text="DELETE ENTRY"/>
+                android:text="@string/delete_entry"/>
 
         </LinearLayout>
     </ScrollView>
+
+
+    <include
+        android:id="@+id/languageSwitchButton"
+        layout="@layout/language_switch_button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

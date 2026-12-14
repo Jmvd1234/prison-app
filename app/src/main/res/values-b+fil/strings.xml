@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Tulungan</string>
+    <string name="commitment_date">Petsa ng Pormal na Pagkakakulong</string>
+    <string name="profile_commitment_date">Petsa ng Pormal na Pagkakakulong:\n%1$s</string>
+    <string name="edit_entry">I-edit ang Talaan</string>
+    <string name="view_breakdown">Tingnan ang Detalye</string>
+    <string name="first_fragment_label">Unang Fragment</string>
+    <string name="second_fragment_label">Ikalawang Fragment</string>
+    <string name="next">Susunod</string>
+    <string name="previous">Nauna</string>
+    <string name="lorem_ipsum">Ang Tulungan ay isang kasangkapang ginawa upang tulungan ang mga abogado at tagapagtaguyod na kalkulahin ang panahong naipaglingkod at natitirang sentensiya sa pagkakakulong ayon sa batas ng Pilipinas, kasama ang mga naaangkop na bawas at diskwalipikasyon. Sa pagpapadali ng mga kalkulasyong ito, layunin ng Tulungan na maiwasan ang labis na pagkakakulong at mapangalagaan ang karapatang makalaya kapag natapos na ang sentensiya.</string>
+</resources>

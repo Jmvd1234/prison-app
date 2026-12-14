@@ -46,8 +46,10 @@
 
     </LinearLayout>
     <LinearLayout
-        android:layout_width="wrap_content"
+        android:id="@+id/dashboardSortBar"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_marginHorizontal="10dp"
         android:layout_marginVertical="10dp"
         android:gravity="center"
         android:orientation="horizontal"
@@ -58,34 +60,46 @@
 
         <Spinner
             android:id="@+id/sortDropdown"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
+            android:layout_weight="2"
             android:layout_height="wrap_content"
             android:layout_margin="5dp" />
 
         <Spinner
             android:id="@+id/orderDropdown"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
+            android:layout_weight="1"
             android:layout_height="wrap_content"
             android:layout_margin="5dp" />
     </LinearLayout>
     <LinearLayout
         android:id="@+id/recyclerLayout"
-        android:layout_width="wrap_content"
-        android:layout_height="600dp"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
         android:gravity="center"
         android:orientation="vertical"
-        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/languageSwitchButton"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        android:layout_marginTop="75dp">
+        app:layout_constraintTop_toBottomOf="@id/dashboardSortBar">
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/profileRecyclerView"
-            android:layout_width="400dp"
-            android:layout_height="600dp" />
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
 
 
     </LinearLayout>
+
+
+    <include
+        android:id="@+id/languageSwitchButton"
+        layout="@layout/language_switch_button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

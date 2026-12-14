@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.appcompat.widget.AppCompatButton
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/languageSwitchButton"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:minHeight="48dp"
+    android:paddingHorizontal="24dp"
+    android:background="@drawable/credentials_background"
+    app:backgroundTint="@null"
+    android:text="@string/switch_language"
+    android:textColor="@color/white"
+    android:textStyle="bold"
+    android:textSize="16sp"
+    android:onClick="switchLanguage" />

@@ -10,7 +10,6 @@ import android.widget.EditText;
 import android.widget.ImageButton;
 
 import androidx.activity.EdgeToEdge;
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -21,7 +20,9 @@ import com.example.myapplication.db.AppDatabase;
 import com.example.myapplication.db.UserDao;
 import com.google.android.material.snackbar.Snackbar;
 
-public class RegisterActivity extends AppCompatActivity {
+import java.security.NoSuchAlgorithmException;
+
+public class RegisterActivity extends LocalizedActivity {
 
     AppDatabase db;
     UserDao userDao;
@@ -58,15 +59,28 @@ public class RegisterActivity extends AppCompatActivity {
             //WILL NEED TO ADD FRICKIONG VALIDATION!! THAT NO OTHER USER EXSISTS, NOR THIS CONTAINS INVALID CHARACTERS
             if (userDao.countUsersWithUsername(input_username) > 0) {
                 runOnUiThread(() -> {
-                    Snackbar.make(layout, "User \"" + input_username + "\" already exists!.", Snackbar.LENGTH_LONG)
-                            .setAction("Close", view -> {})
+                    Snackbar.make(layout, getString(R.string.user_exists, input_username), Snackbar.LENGTH_LONG)
+                            .setAction(R.string.close, view -> {})
                             .show();
                 });
             }
             else {
                 User user = new User();
                 user.username = input_username;
-                user.password=input_password;
+                user.salt = PasswordHasher.generateSalt(); //unique salt for each user
+
+                try {
+                    user.passwordHash = PasswordHasher.generateHash(input_password, user.salt);
+                    //straightforward, store password hash
+                } catch (NoSuchAlgorithmException e) {
+                    //if no SHA256 available on device, just refuse to register user
+                    runOnUiThread(() -> {
+                        Snackbar.make(layout, getString(R.string.register_failed), Snackbar.LENGTH_LONG)
+                                .show();
+                    });
+                    return; //terminates thread before it can move on to the next steps
+                }
+
                 long user_ID = db.UserDao().insertUser(user);
                 SharedPreferences.Editor editor = sp.edit();
                 editor.putLong("currentUserID", user_ID);

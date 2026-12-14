@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tooltip_lea">Date of arrest, used as the start of time served.</string>
+    <string name="tooltip_commitment">Date committed to jail or prison. Monthly allowances start from this date.</string>
+    <string name="tooltip_disqualified">Turn on if ineligible for GCTA, TASTM and STAL.</string>
+    <string name="tooltip_stal">Special Time Allowance for Loyalty. Select the applicable sentence reduction.</string>
+    <string name="tooltip_deductions">Days to add back to the calculated sentence.</string>
+    <string name="tooltip_observation">Select the date at which to calculate time remaining and allowances.</string>
+    <string name="tooltip_dashboard">View, sort and edit saved profiles, and see their sentence breakdowns.</string>
+    <string name="tooltip_new_entry">Add a profile and enter sentence details and time allowances.</string>
+    <string name="tooltip_contact_help">Find Philippine legal aid services and relevant authorities.</string>
+</resources>

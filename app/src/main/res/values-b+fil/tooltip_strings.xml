@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tooltip_lea">Petsa ng pag-aresto, na ginagamit bilang simula ng panahong naipaglingkod.</string>
+    <string name="tooltip_commitment">Petsa ng pormal na pagkakakulong. Mula rito kinakalkula ang buwanang time allowances.</string>
+    <string name="tooltip_disqualified">I-on kung hindi kwalipikado sa GCTA, TASTM at STAL.</string>
+    <string name="tooltip_stal">Special Time Allowance for Loyalty. Piliin ang naaangkop na bawas sa sentensiya.</string>
+    <string name="tooltip_deductions">Mga araw na ibabalik sa nakalkulang sentensiya.</string>
+    <string name="tooltip_observation">Piliin ang petsa kung kailan kakalkulahin ang natitirang panahon at mga allowance.</string>
+    <string name="tooltip_dashboard">Tingnan, ayusin at i-edit ang mga naka-save na profile at detalye ng sentensiya.</string>
+    <string name="tooltip_new_entry">Magdagdag ng profile at ilagay ang detalye ng sentensiya at time allowances.</string>
+    <string name="tooltip_contact_help">Hanapin ang mga serbisyong legal at kaukulang awtoridad sa Pilipinas.</string>
+</resources>

@@ -1,5 +1,9 @@
 <resources>
-    <string name="app_name">My Application</string>
+    <string name="app_name">Tulungan</string>
+    <string name="commitment_date">Commitment Date</string>
+    <string name="profile_commitment_date">Commitment Date:\n%1$s</string>
+    <string name="edit_entry">Edit Entry</string>
+    <string name="view_breakdown">View Breakdown</string>
     <!-- Strings used for fragments for navigation -->
     <string name="first_fragment_label">First Fragment</string>
     <string name="second_fragment_label">Second Fragment</string>
@@ -7,10 +11,7 @@
     <string name="previous">Previous</string>
 
     <string name="lorem_ipsum">
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam in scelerisque sem. Mauris
-        volutpat, dolor id interdum ullamcorper, risus dolor egestas lectus, sit amet mattis purus
-        dui nec risus. Maecenas non sodales nisi, vel dictum dolor. Class aptent taciti sociosqu ad
-        litora torquent per conubia nostra, per inceptos himenaeos.
-        est.
+        Tulungan is a tool designed to help legal professionals and advocates calculate time served and remaining prison sentences under Philippine law, accounting for applicable deductions and disqualifications. By making these calculations simpler and more accessible, Tulungan aims to prevent overdetention and protect the right of individuals to be released when their sentences are complete.
+
     </string>
 </resources>
