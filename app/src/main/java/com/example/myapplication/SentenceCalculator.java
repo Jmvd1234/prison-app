@@ -6,10 +6,8 @@ import java.time.temporal.ChronoUnit;
 
 public class SentenceCalculator {
 
-    // =========================================================
-    // BASE RELEASE DATE
-    // =========================================================
-
+    //converts stored data into a base release date before deductions
+    //after which we can add on deductions to calculate the final release date
     public static LocalDate calculateBaseReleaseDate(
             LocalDate commitmentDate,
             long leaDays,
@@ -19,14 +17,10 @@ public class SentenceCalculator {
             int stalPercent) {
 
         /*
-         * Anniversary method.
-         *
-         * Example:
-         *
-         * Sep 20, 2026 + 1 year
-         * becomes Sep 20, 2027,
-         *
-         * rather than simply adding 365 days.
+         * Uses 'anniversary method', which relies on calendar dates
+         * rather than adding fixed time intervals
+         * Example: Sep 20, 2026 + 1 year + 1 month = Oct 20, 2027,
+         * Accounts for leap years, months differing by 30 vs. 31 days, etc.
          */
 
         LocalDate sentenceEndDate = commitmentDate
@@ -53,185 +47,95 @@ public class SentenceCalculator {
     }
 
 
-    // =========================================================
-    // WHOLE MONTHS ELAPSED
-    // =========================================================
-
+    //The deductions are given at the end of each month
+    //so therefore rely on the number of months elapsed to be calculated
     public static long getWholeMonthsElapsed(
             LocalDate commitmentDate,
             LocalDate observationDate) {
 
-        /*
-         * If the observation date is before commitment,
-         * no allowance months have elapsed yet.
-         */
 
+        //if the date we're looking at is before the date someone is committed to jail or prison
+        //then no months have elapsed
         if (observationDate.isBefore(
                 commitmentDate)) {
 
             return 0;
         }
 
+        //first calculating initial months that have passed
+        //which is just number of years passed * 12 + number of months passed
+        //data type is long because the date calculations use long values, so we are maintaining consistency
+        long months = (observationDate.getYear() - commitmentDate.getYear()) * 12L + observationDate.getMonthValue() - commitmentDate.getMonthValue();
 
-        /*
-         * First calculate the rough difference
-         * in calendar months.
-         */
+        //getting the hypothetical date on the sentence after the number of months
+        LocalDate anniversary = commitmentDate.plusMonths(months);
 
-        long months =
-                (
-                        observationDate.getYear()
-                                - commitmentDate.getYear()
-                ) * 12L
-
-                        + observationDate.getMonthValue()
-                        - commitmentDate.getMonthValue();
-
-
-        /*
-         * Then check whether the anniversary for
-         * that month has actually occurred.
-         *
-         * Example:
-         *
-         * Jan 15 -> Feb 14
-         * = 0 complete months
-         *
-         * Jan 15 -> Feb 15
-         * = 1 complete month
-         */
-
-        LocalDate anniversary =
-                commitmentDate.plusMonths(
-                        months
-                );
-
-
-        if (anniversary.isAfter(
-                observationDate)) {
-
-            months--;
+        //if it is after the actual date, then one whole month has not been completed yet, so we need to subtract by one
+        if (anniversary.isAfter(observationDate)) {
+            months -= 1;
         }
-
-
-        return Math.max(
-                months,
-                0
-        );
+        return months;
     }
 
     public static long calculateSTAL(long sentenceDays, int stalPercent) {
+        //Special Time Allowance for Loyalty
+        //It is a fixed percentage off the sentence before any other deduction is added
         return (sentenceDays * stalPercent) / 100;
     }
 
-    // =========================================================
-    // TASTM
-    // =========================================================
 
-    public static long calculateTASTM(
-            long wholeMonthsElapsed) {
 
-        /*
-         * Current app model:
-         *
-         * 15 days of TASTM for every complete
-         * qualifying month.
-         */
-
+    public static long calculateTASTM(long wholeMonthsElapsed) {
+        //Time Allowance for Study, Teaching, and Mentoring
+        //TASTM is just a fixed 15 days per month if someone is eligible
         return wholeMonthsElapsed * 15;
     }
 
 
-    // =========================================================
-    // GCTA
-    // =========================================================
 
-    public static long calculateGCTA(
-            long wholeMonthsElapsed) {
+    public static long calculateGCTA(long wholeMonthsElapsed) {
 
-        long monthsRemaining =
-                wholeMonthsElapsed;
+        //initially start with all of the months remaining
+        //will be subtracting from it as we go down the tiers
+        long monthsRemaining = wholeMonthsElapsed;
 
+        //sum of GCTA days
         long gctaDays = 0;
 
+        //months 1-24
+        //20 days deducted per month
+        //Using math.min because if monthsRemaining is less than the threshold
+        //then we just use the number of months that have passed within the interval of the first tier
+        //and then monthsRemaining goes to 0 in the end
+        long firstTier = Math.min(monthsRemaining, 24);
+        gctaDays += firstTier * 20;
+        monthsRemaining -= firstTier;
 
-        // -------------------------
-        // MONTHS 1 - 24
-        // 20 days per month
-        // -------------------------
-
-        long firstTier =
-                Math.min(
-                        monthsRemaining,
-                        24
-                );
-
-        gctaDays +=
-                firstTier * 20;
-
-        monthsRemaining -=
-                firstTier;
-
-
-        // -------------------------
-        // MONTHS 25 - 60
-        // 23 days per month
-        // -------------------------
-
+        //months 25-60
+        //23 days deducted per month
+        //because monthsRemaining was subtracted by firstTier before, if there is leftover, it goes into the next tier
         if (monthsRemaining > 0) {
-
-            // Months 25 through 60
-            // = 36 months total
-
-            long secondTier =
-                    Math.min(
-                            monthsRemaining,
-                            36
-                    );
-
-            gctaDays +=
-                    secondTier * 23;
-
-            monthsRemaining -=
-                    secondTier;
+            //months 25-60 have 36 months total
+            //therefore the interval length will be 36 for the second tier
+            long secondTier = Math.min(monthsRemaining, 36);
+            gctaDays += secondTier * 23;
+            monthsRemaining -= secondTier;
         }
 
-
-        // -------------------------
-        // MONTHS 61 - 120
-        // 25 days per month
-        // -------------------------
-
+        //months 61-120
+        //25 days deducted per month
         if (monthsRemaining > 0) {
-
-            // Months 61 through 120
-            // = 60 months total
-
-            long thirdTier =
-                    Math.min(
-                            monthsRemaining,
-                            60
-                    );
-
-            gctaDays +=
-                    thirdTier * 25;
-
-            monthsRemaining -=
-                    thirdTier;
+            long thirdTier = Math.min(monthsRemaining, 60);
+            gctaDays += thirdTier * 25;
+            monthsRemaining -= thirdTier;
         }
 
-
-        // -------------------------
-        // MONTH 121 ONWARDS
-        // 30 days per month
-        // -------------------------
-
+        //month 121 onwards
+        //30 days deducted per month
+        //uses up the remaining balance of monthsRemaining
         if (monthsRemaining > 0) {
-
-            gctaDays +=
-                    monthsRemaining * 30;
+            gctaDays += monthsRemaining * 30;
         }
-
 
         return gctaDays;
     }
