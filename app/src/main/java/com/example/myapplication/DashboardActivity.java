@@ -216,32 +216,17 @@ public class DashboardActivity extends LocalizedActivity {
         List<Profile> profileList = profileDao.getProfilesByUserID(sp.getLong("currentUserID", -1));
         LocalDate observationDate = LocalDate.now();
 
-
         for (Profile profile : profileList) {
-
-
             //dates
-            LocalDate leaArrestDate =
-                    stringToDate(
-                            profile.leaArrestDate
-                    );
-
-            LocalDate commitmentDate =
-                    stringToDate(
-                            profile.commitmentDate
-                    );
-
+            LocalDate leaArrestDate = stringToDate(profile.leaArrestDate);
+            LocalDate commitmentDate = stringToDate(profile.commitmentDate);
             int stalPercent = 0; //initializes stal with 0 default
 
             if (!profile.disqualifiedForTimeAllowances) {
                 stalPercent = profile.stalPercent;
             } //stal is 0 if disqualified, otherwise uses what's stored
 
-            long leaDays =
-                    ChronoUnit.DAYS.between(
-                            leaArrestDate,
-                            commitmentDate
-                    );
+            long leaDays = ChronoUnit.DAYS.between(leaArrestDate, commitmentDate);
             //this is to get exact days between the two dates
             //so that there's no weird leap year stuff
 
@@ -249,9 +234,8 @@ public class DashboardActivity extends LocalizedActivity {
             // BASE RELEASE DATES
             // Uses the anniversary method:
             // years -> months -> days
-
-            LocalDate minimumBaseReleaseDate =
-                    calculateBaseReleaseDate(
+            LocalDate minimumBaseReleaseDate = calculateBaseReleaseDate
+                    (
                             commitmentDate,
                             leaDays,
                             profile.minYears,
@@ -260,9 +244,8 @@ public class DashboardActivity extends LocalizedActivity {
                             stalPercent
                     );
 
-
-            LocalDate maximumBaseReleaseDate =
-                    calculateBaseReleaseDate(
+            LocalDate maximumBaseReleaseDate = calculateBaseReleaseDate
+                    (
                             commitmentDate,
                             leaDays,
                             profile.maxYears,
@@ -272,13 +255,8 @@ public class DashboardActivity extends LocalizedActivity {
                     );
 
 
-            //calc whole months elapsed (for GCTA and TASTM)
-            long wholeMonthsElapsed =
-                    getWholeMonthsElapsed(
-                            commitmentDate,
-                            observationDate
-                    );
-
+            //calculating whole months elapsed (for GCTA and TASTM)
+            long wholeMonthsElapsed = getWholeMonthsElapsed(commitmentDate, observationDate);
 
             long totalAllowanceDays = 0;
 
@@ -290,34 +268,21 @@ public class DashboardActivity extends LocalizedActivity {
                 totalAllowanceDays = tastmDays + gctaDays;
             }
 
-
             //Days added back
             // These increase the amount of time before release.
-
             long addedDays = profile.deductionDays;
 
-
             //adjusted release dates
-            LocalDate minimumReleaseDate =
-                    minimumBaseReleaseDate
-                            // Allowances shorten the sentence
-                            .minusDays(
-                                    totalAllowanceDays
-                            )
-                            // These extend the sentence
-                            .plusDays(
-                                    addedDays
-                            );
+            LocalDate minimumReleaseDate = minimumBaseReleaseDate
+                        // Allowances shorten the sentence
+                        .minusDays(totalAllowanceDays)
+                        // Miscellaneous deductions added back to the sentence
+                        .plusDays(addedDays);
 
-            LocalDate maximumReleaseDate =
-                    maximumBaseReleaseDate
-                            //same calculations here
-                            .minusDays(
-                                    totalAllowanceDays
-                            )
-                            .plusDays(
-                                    addedDays
-                            );
+            LocalDate maximumReleaseDate = maximumBaseReleaseDate
+                        //same calculations here
+                        .minusDays(totalAllowanceDays)
+                        .plusDays(addedDays);
 
 
             //get the time remaining for both measurements
@@ -432,181 +397,72 @@ public class DashboardActivity extends LocalizedActivity {
     }
 
 
-    // =========================================================
-    // BUBBLE SORT
-    // =========================================================
 
-    private ArrayList<profileModel> sortProfileModels(
-            ArrayList<profileModel> profilesList,
-            String sortType,
-            String order) {
-
-
-        /*
-         * Bubble sort:
-         *
-         * repeatedly compare adjacent items and
-         * swap them if they are in the wrong order.
-         */
-
-        for (int i = 0;
-             i < profilesList.size() - 1;
-             i++) {
-
-
-            for (int j = 0;
-                 j < profilesList.size() - i - 1;
-                 j++) {
-
-
-                profileModel first =
-                        profilesList.get(j);
-
-                profileModel second =
-                        profilesList.get(j + 1);
-
-
-                /*
-                 * All comparison types are converted
-                 * into the same convention:
-                 *
-                 * negative -> first comes before second
-                 * zero     -> equal
-                 * positive -> first comes after second
-                 */
+    //bubble sort to sort profiles
+    private ArrayList<profileModel> sortProfileModels(ArrayList<profileModel> profilesList, String sortType, String order) {
+        //pass for first n  items
+        for (int i = 0; i < profilesList.size() - 1; i++) {
+            //inner pass to compare n items with each other
+            for (int j = 0; j < profilesList.size() - i - 1; j++) {
+                profileModel first = profilesList.get(j);
+                profileModel second = profilesList.get(j + 1);
 
                 int comparisonResult = 0;
+                //in Java, comparison methods return:
+                //negative integer if first < second
+                //0 if first == second
+                //positive integer if first > second
+                //so we can just store this value to decide whether the profiles should swap
+                //allowing the same bubble sort algorithm to work across different atributes
 
-
-                // -------------------------
-                // FIRST NAME
-                // -------------------------
-
-                if (sortType.equals(
-                        getString(R.string.first_name))) {
-
-                    comparisonResult =
-                            first.getFirstName()
-                                    .compareToIgnoreCase(
-                                            second.getFirstName()
-                                    );
+                //first name comparison
+                if (sortType.equals(getString(R.string.first_name))) {
+                    comparisonResult = first.getFirstName().compareToIgnoreCase(second.getFirstName());
                 }
 
-
-                // -------------------------
-                // LAST NAME
-                // -------------------------
-
-                else if (sortType.equals(
-                        getString(R.string.last_name))) {
-
-                    comparisonResult =
-                            first.getLastName()
-                                    .compareToIgnoreCase(
-                                            second.getLastName()
-                                    );
+                //last name comparison
+                else if (sortType.equals(getString(R.string.last_name))) {
+                    comparisonResult = first.getLastName().compareToIgnoreCase(second.getLastName());
                 }
 
-
-                // -------------------------
-                // MINIMUM TIME REMAINING
-                // -------------------------
-
-                else if (sortType.equals(
-                        getString(R.string.sort_min_time))) {
-
-                    comparisonResult =
-                            Long.compare(
-                                    first.getMinRemainingDays(),
-                                    second.getMinRemainingDays()
-                            );
+                //minimum time remaining comparison
+                else if (sortType.equals(getString(R.string.sort_min_time))) {
+                    comparisonResult = Long.compare(first.getMinRemainingDays(), second.getMinRemainingDays());
                 }
 
-
-                // -------------------------
-                // MAXIMUM TIME REMAINING
-                // -------------------------
-
-                else if (sortType.equals(
-                        getString(R.string.sort_max_time))) {
-
-                    comparisonResult =
-                            Long.compare(
-                                    first.getMaxRemainingDays(),
-                                    second.getMaxRemainingDays()
-                            );
+                //maximum time remaining comparison
+                else if (sortType.equals(getString(R.string.sort_max_time))) {
+                    comparisonResult = Long.compare(first.getMaxRemainingDays(), second.getMaxRemainingDays());
                 }
 
+                //LEA arrest date comparison
+                else if (sortType.equals(getString(R.string.lea_arrest_date))) {
+                    //converting stored date strings to LocalDate objects that can be compared
+                    LocalDate firstDate = stringToDate(first.getLEAArrestDate());
+                    LocalDate secondDate = stringToDate(second.getLEAArrestDate());
 
-                // -------------------------
-                // LEA ARREST DATE
-                // -------------------------
-
-                else if (sortType.equals(
-                        getString(R.string.lea_arrest_date))) {
-
-                    LocalDate firstDate =
-                            stringToDate(
-                                    first.getLEAArrestDate()
-                            );
-
-
-                    LocalDate secondDate =
-                            stringToDate(
-                                    second.getLEAArrestDate()
-                            );
-
-
-                    comparisonResult =
-                            firstDate.compareTo(
-                                    secondDate
-                            );
+                    comparisonResult = firstDate.compareTo(secondDate);
                 }
 
-
-                // -------------------------
-                // ASCENDING / DESCENDING
-                // -------------------------
-
+                //deciding whether to swap based on if Ascending or Descending order
                 boolean shouldSwap;
 
-
-                if (order.equals(
-                        getString(R.string.ascending))) {
-
-                    shouldSwap =
-                            comparisonResult > 0;
+                if (order.equals(getString(R.string.ascending))) {
+                    shouldSwap = comparisonResult > 0;
                 }
 
                 else {
-
-                    shouldSwap =
-                            comparisonResult < 0;
+                    shouldSwap = comparisonResult < 0;
                 }
 
-
-                // -------------------------
-                // SWAP
-                // -------------------------
-
+                //actual swap
                 if (shouldSwap) {
-
-                    profileModel temp =
-                            profilesList.get(j);
-
-                    profilesList.set(
-                            j,
-                            profilesList.get(j + 1)
-                    );
-
-                    profilesList.set(
-                            j + 1,
-                            temp
-                    );
+                    profileModel temp = profilesList.get(j);
+                    profilesList.set(j, profilesList.get(j + 1));
+                    profilesList.set(j + 1, temp);
                 }
             }
         }
-
 
         return profilesList;
     }

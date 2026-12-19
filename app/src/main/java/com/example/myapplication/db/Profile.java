@@ -19,7 +19,6 @@ import java.time.Period;
         indices = @Index("userID")
 )
 public class Profile {
-
     @PrimaryKey(autoGenerate = true)
     public int profileID;
     public String firstName;
@@ -45,6 +44,4 @@ public class Profile {
     public long userID;
 
     public String image_path;
-
-
 }

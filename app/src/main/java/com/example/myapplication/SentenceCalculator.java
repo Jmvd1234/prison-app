@@ -8,20 +8,11 @@ public class SentenceCalculator {
 
     //converts stored data into a base release date before deductions
     //after which we can add on deductions to calculate the final release date
-    public static LocalDate calculateBaseReleaseDate(
-            LocalDate commitmentDate,
-            long leaDays,
-            int years,
-            int months,
-            int days,
-            int stalPercent) {
+    public static LocalDate calculateBaseReleaseDate(LocalDate commitmentDate, long leaDays, int years, int months, int days, int stalPercent) {
 
-        /*
-         * Uses 'anniversary method', which relies on calendar dates
-         * rather than adding fixed time intervals
-         * Example: Sep 20, 2026 + 1 year + 1 month = Oct 20, 2027,
-         * Accounts for leap years, months differing by 30 vs. 31 days, etc.
-         */
+        //Uses 'anniversary method', which relies on calendar dates rather than adding fixed time intervals
+        // e.g.: Sep 20, 2026 + 1 year + 1 month = Oct 20, 2027,
+         //Accounts for leap years, months differing by 30 vs. 31 days, etc.
 
         LocalDate sentenceEndDate = commitmentDate
                 .plusYears(years)

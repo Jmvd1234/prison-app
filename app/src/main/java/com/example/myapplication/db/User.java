@@ -6,7 +6,6 @@ import androidx.room.PrimaryKey;
 
 @Entity
 public class User {
-
     @PrimaryKey(autoGenerate = true)
     public int userID;
 
@@ -18,5 +17,4 @@ public class User {
 
    @ColumnInfo(name="salt")
     public byte[] salt;
-
 }

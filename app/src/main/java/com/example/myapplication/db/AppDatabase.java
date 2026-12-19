@@ -16,7 +16,7 @@ public abstract class AppDatabase extends RoomDatabase {
 
     public static AppDatabase getInstance(Context context) {
         if(INSTANCE == null) {
-            //apparently concept of Singleton, ig if it exists, keep it, otherwise make it
+            //concept of Singleton: if it exists, keep it, otherwise make a new instance
             INSTANCE = Room.databaseBuilder(context.getApplicationContext(), AppDatabase.class, "prison_app_db")
                     .fallbackToDestructiveMigrationFrom(true, 4, 5, 6, 7)
                     .allowMainThreadQueries()
